@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scoreboard Preview</title>
+<style>
+  body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+  }
+  .scoreboard {
+    display: flex;
+    justify-content: space-around;
+    width: 95%;
+    align-items: center;
+  }
+  .team {
+    text-align: center;
+    flex: 1;
+  }
+  .team h2 {
+    font-size: 5rem;
+    margin: 0;
+    text-transform: uppercase;
+  }
+  .score {
+    font-size: 25rem;
+    font-weight: bold;
+    line-height: 1;
+    margin: 20px 0;
+  }
+  .timer-section {
+    flex: 1;
+    text-align: center;
+  }
+  .timer {
+    font-size: 8rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="scoreboard">
+  <div class="team">
+    <h2>Gujarat</h2>
+    <div class="score" id="score-gujarat">0</div>
+  </div>
+
+  <div class="timer-section">
+    <div class="timer" id="timer">30:00</div>
+  </div>
+
+  <div class="team">
+    <h2>Punjab</h2>
+    <div class="score" id="score-punjab">0</div>
+  </div>
+</div>
+
+<script>
+  function updateData() {
+    const gujaratScore = localStorage.getItem('scoreGujarat') || '0';
+    const punjabScore = localStorage.getItem('scorePunjab') || '0';
+    document.getElementById('score-gujarat').innerText = gujaratScore;
+    document.getElementById('score-punjab').innerText = punjabScore;
+
+    const timerValue = localStorage.getItem('timerValue') || '30:00';
+    document.getElementById('timer').innerText = timerValue;
+
+    const gujaratName = localStorage.getItem('teamGujarat') || 'Gujarat';
+    const punjabName = localStorage.getItem('teamPunjab') || 'Punjab';
+    document.querySelector('.team:nth-child(1) h2').innerText = gujaratName;
+    document.querySelector('.team:nth-child(3) h2').innerText = punjabName;
+  }
+
+  window.addEventListener('storage', updateData);
+  updateData();
+</script>
+
+</body>
+</html>

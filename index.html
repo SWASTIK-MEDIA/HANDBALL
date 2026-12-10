@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Scoreboard</title>
+<style>
+  body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  .team-inputs {
+    margin-bottom: 20px;
+  }
+  .team-inputs input {
+    font-size: 1.5rem;
+    padding: 10px;
+    margin: 0 10px;
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+    text-align: center;
+  }
+  .scoreboard {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 20px;
+  }
+  .team {
+    text-align: center;
+    flex: 1;
+  }
+  .score {
+    font-size: 8rem;
+    font-weight: bold;
+    margin: 10px 0;
+  }
+  button {
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    margin: 0 5px;
+    cursor: pointer;
+  }
+  .timer-section {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .timer {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="team-inputs">
+  <input type="text" id="input-gujarat" value="Gujarat" oninput="updateTeamName('gujarat', 'score-gujarat-name')">
+  <input type="text" id="input-punjab" value="Punjab" oninput="updateTeamName('punjab', 'score-punjab-name')">
+</div>
+
+<div class="scoreboard">
+  <div class="team">
+    <h2 id="score-gujarat-name">Gujarat</h2>
+    <div class="score" id="score-gujarat">0</div>
+    <button onclick="updateScore('gujarat', 1)">+1</button>
+    <button onclick="updateScore('gujarat', -1)">-1</button>
+  </div>
+  <div class="team">
+    <h2 id="score-punjab-name">Punjab</h2>
+    <div class="score" id="score-punjab">0</div>
+    <button onclick="updateScore('punjab', 1)">+1</button>
+    <button onclick="updateScore('punjab', -1)">-1</button>
+  </div>
+</div>
+
+<div class="timer-section">
+  <div class="timer" id="timer-display">30:00</div>
+  <button onclick="startTimer()">Start</button>
+  <button onclick="stopTimer()">Stop</button>
+  <button onclick="resetTimer()">Reset</button>
+</div>
+
+<script>
+  let scoreGujarat = 0;
+  let scorePunjab = 0;
+  let totalSeconds = 30 * 60;
+  let timerInterval = null;
+
+  function updateTeamName(team, elementId) {
+    const name = document.getElementById(`input-${team}`).value;
+    document.getElementById(elementId).innerText = name;
+    localStorage.setItem(`team${team.charAt(0).toUpperCase() + team.slice(1)}`, name);
+  }
+
+  function updateScore(team, points) {
+    if (team === 'gujarat') {
+      scoreGujarat = Math.max(0, scoreGujarat + points);
+      document.getElementById('score-gujarat').innerText = scoreGujarat;
+      localStorage.setItem('scoreGujarat', scoreGujarat);
+    } else if (team === 'punjab') {
+      scorePunjab = Math.max(0, scorePunjab + points);
+      document.getElementById('score-punjab').innerText = scorePunjab;
+      localStorage.setItem('scorePunjab', scorePunjab);
+    }
+  }
+
+  function startTimer() {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+      if (totalSeconds > 0) {
+        totalSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(timerInterval);
+      }
+    }, 1000);
+  }
+
+  function stopTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  function resetTimer() {
+    stopTimer();
+    totalSeconds = 30 * 60;
+    updateTimerDisplay();
+  }
+
+  function updateTimerDisplay() {
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    const timeString = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    document.getElementById('timer-display').innerText = timeString;
+    localStorage.setItem('timerValue', timeString);
+  }
+
+  // Initial sync
+  updateTeamName('gujarat', 'score-gujarat-name');
+  updateTeamName('punjab', 'score-punjab-name');
+</script>
+
+</body>
+</html>
